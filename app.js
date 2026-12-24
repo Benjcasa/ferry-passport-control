@@ -29,7 +29,15 @@ document.addEventListener("DOMContentLoaded", () => {
         .getElementById("recherche")
         .addEventListener("input", rechercherInstantane);
 
+    document.getElementById("effacerRecherche").addEventListener("click", () => {
+        const recherche = document.getElementById("recherche");
+        recherche.value = "";
+        rechercherInstantane();
+        recherche.focus();
+    });
+
     chargerDonneesSauvegardees();
+    rechercherInstantane();
 });
 
 // ==================== LECTURE PDF ====================
@@ -155,11 +163,9 @@ function extrairePassagersDuTexte(texte) {
 // ==================== RECHERCHE ====================
 
 function rechercherInstantane() {
-    const texte = document
-        .getElementById("recherche")
-        .value
-        .trim()
-        .toUpperCase();
+    const recherche = document.getElementById("recherche");
+    document.getElementById("effacerRecherche").hidden = recherche.value.length === 0;
+    const texte = recherche.value.trim().toUpperCase();
 
     const resultat =
         document.getElementById("resultatRecherche");
