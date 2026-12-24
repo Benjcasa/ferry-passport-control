@@ -421,6 +421,40 @@ body {
     margin: 3px 0;
 }
 
+/* ---------- Instruction number ---------- */
+.consigne-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 4px;
+    flex-wrap: wrap;
+}
+
+.consigne-group label {
+    font-weight: 700;
+    min-width: 100px;
+    font-size: .95rem;
+    color: var(--text-muted);
+}
+
+.consigne-input {
+    min-width: 150px;
+    max-width: 220px;
+    flex: 1;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    color: var(--text);
+    background: white;
+}
+
+.consigne-input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, .12);
+}
+
 /* ---------- Control status badge ---------- */
 .control-status {
     display: inline-flex;

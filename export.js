@@ -24,6 +24,7 @@ function exporterControles() {
     const donnees = controles.map(function(p) {
         return {
             Dossier: p.dossier,
+            Consigne: p.consigne || "",
             Nom: p.nom,
             Prenom: p.prenom,
             Naissance: p.naissance,
@@ -34,9 +35,9 @@ function exporterControles() {
     });
 
     // Créer un CSV au lieu d'Excel
-    let csv = "Dossier,Nom,Prenom,Naissance,Heure,Cartouches,Bouteilles\n";
+    let csv = "Dossier,Consigne,Nom,Prenom,Naissance,Heure,Cartouches,Bouteilles\n";
     donnees.forEach(d => {
-        csv += `"${d.Dossier}","${d.Nom}","${d.Prenom}","${d.Naissance}","${d.Heure}",${d.Cartouches},${d.Bouteilles}\n`;
+        csv += `"${d.Dossier}","${d.Consigne}","${d.Nom}","${d.Prenom}","${d.Naissance}","${d.Heure}",${d.Cartouches},${d.Bouteilles}\n`;
     });
 
     // Télécharger le fichier

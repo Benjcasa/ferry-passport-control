@@ -137,6 +137,7 @@ function extrairePassagersDuTexte(texte) {
             passagers.push({
                 id: passagers.length,
                 dossier: dossier,
+                consigne: "",
                 nom: nom,
                 prenom: prenom,
                 naissance: dateInfo.date,
@@ -176,7 +177,8 @@ function rechercherInstantane() {
                 (
                     p.nom + " " +
                     p.prenom + " " +
-                    p.naissance
+                    p.naissance + " " +
+                    (p.consigne || "")
                 )
                 .toUpperCase();
 
@@ -206,6 +208,18 @@ function rechercherInstantane() {
                 <span class="passenger-detail">
                     Dossier : ${p.dossier || "-"}
                 </span>
+                <div class="consigne-group">
+                    <label for="consigne-${p.id}">N° consigne :</label>
+                    <input
+                        id="consigne-${p.id}"
+                        class="consigne-input"
+                        type="text"
+                        inputmode="numeric"
+                        value="${p.consigne || ""}"
+                        oninput="modifierConsigne(${p.id}, this.value)"
+                        placeholder="Ex. 12345"
+                        aria-label="Numéro de consigne">
+                </div>
         `;
 
         if (p.controle) {
@@ -297,6 +311,15 @@ function modifierBouteilles(id, variation) {
     sauvegarderDonnees();
     mettreAJourStats();
     rechercherInstantane();
+}
+
+function modifierConsigne(id, valeur) {
+    const passager = passagers.find(p => p.id === id);
+
+    if (!passager) return;
+
+    passager.consigne = valeur.trim();
+    sauvegarderDonnees();
 }
 
 // ==================== STATISTIQUES ====================
@@ -582,5 +605,8 @@ function chargerDonneesSauvegardees() {
     if (!donnees) return;
 
     passagers = JSON.parse(donnees);
+    passagers.forEach(p => {
+        if (typeof p.consigne === "undefined") p.consigne = "";
+    });
     mettreAJourStats();
 }
