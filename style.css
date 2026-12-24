@@ -331,7 +331,7 @@ body {
 
 #recherche {
     width: 100%;
-    padding: 14px 14px 14px 44px;
+    padding: 14px 54px 14px 44px;
     font-size: 1.1rem;
     border-radius: var(--radius-sm);
     border: 2px solid var(--border);
@@ -345,6 +345,36 @@ body {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(0,176,200,.15);
     background: white;
+}
+
+.search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.search-clear[hidden] { display: none; }
+
+.search-clear:hover {
+    background: #eceff1;
+    box-shadow: none;
+}
+
+.search-clear:active { transform: translateY(-50%) scale(0.97); }
+
+.search-clear:focus-visible {
+    outline: 2px solid var(--accent);
 }
 
 #resultatRecherche {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "ferry-passport-v2";
+const CACHE_NAME = "ferry-passport-v3";
 
 const FILES_TO_CACHE = [
     "./",
