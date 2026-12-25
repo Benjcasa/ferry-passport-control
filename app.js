@@ -21,6 +21,8 @@ function estNomValide(mot, source, type = "nom") {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    afficherDerniereMiseAJour();
+
     document
         .getElementById("pdfFile")
         .addEventListener("change", lirePDF);
@@ -39,6 +41,43 @@ document.addEventListener("DOMContentLoaded", () => {
     chargerDonneesSauvegardees();
     rechercherInstantane();
 });
+
+async function afficherDerniereMiseAJour() {
+    const dateElement = document.getElementById("lastUpdated");
+
+    try {
+        const response = await fetch(
+            "https://api.github.com/repos/Benjcasa/ferry-passport-control/pages/builds?per_page=10",
+            { headers: { Accept: "application/vnd.github+json" } }
+        );
+
+        if (!response.ok) {
+            throw new Error(`GitHub API a répondu avec le statut ${response.status}`);
+        }
+
+        const builds = await response.json();
+        const dernierDeploiement = Array.isArray(builds)
+            ? builds.find(build => build.status === "built" && build.updated_at)
+            : null;
+
+        if (!dernierDeploiement) {
+            throw new Error("Aucun déploiement réussi trouvé");
+        }
+
+        const date = new Date(dernierDeploiement.updated_at);
+        if (!Number.isFinite(date.getTime())) {
+            throw new Error("Date de déploiement invalide");
+        }
+
+        dateElement.textContent = `Dernière mise à jour : ${new Intl.DateTimeFormat("fr-FR", {
+            dateStyle: "long",
+            timeZone: "Europe/Paris"
+        }).format(date)}`;
+    } catch (error) {
+        console.error("Impossible de charger la date de dernière mise à jour :", error);
+        dateElement.textContent = "Date de mise à jour indisponible";
+    }
+}
 
 // ==================== LECTURE PDF ====================
 
